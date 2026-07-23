@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="PhotoNotes by Storitellah — a private, local-first photography reflection and visual journaling tool.">
+<meta name="theme-color" content="#2e3060" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17182b" media="(prefers-color-scheme: dark)">
+<title>PhotoNotes by Storitellah</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-theme="system">
+
+<a class="skip-link" href="#stage">Skip to workspace</a>
+
+<!-- ======================= TOP TOOLBAR ======================= -->
+<header class="toolbar glass" role="banner">
+  <div class="toolbar-brand">
+    <img src="icons/icon-192.png" alt="" width="28" height="28" class="brand-icon">
+    <div class="brand-text">
+      <strong>PhotoNotes</strong>
+      <span class="brand-by">by <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a></span>
+    </div>
+  </div>
+
+  <div class="toolbar-project">
+    <input id="project-title" class="project-title-input" type="text" value="Untitled Project"
+           aria-label="Project title" spellcheck="false" maxlength="80">
+    <span id="save-status" class="save-status" role="status" aria-live="polite">Saved</span>
+  </div>
+
+  <nav class="toolbar-actions" aria-label="Main actions">
+    <button class="tbtn" id="btn-new-project" title="New project (Ctrl+Alt+N)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New</span>
+    </button>
+    <button class="tbtn" id="btn-open-project" title="Open project">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Open</span>
+    </button>
+    <button class="tbtn" id="btn-save" title="Save (Ctrl+S)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Save</span>
+    </button>
+    <span class="tsep" aria-hidden="true"></span>
+    <button class="tbtn icon-only" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h10a5 5 0 0 1 0 10h-4M3 10l4-4M3 10l4 4"/></svg>
+    </button>
+    <button class="tbtn icon-only" id="btn-redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10H11a5 5 0 0 0 0 10h4M21 10l-4-4M21 10l-4 4"/></svg>
+    </button>
+    <span class="tsep" aria-hidden="true"></span>
+    <button class="tbtn" id="btn-add-photo" title="Add photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg><span>Add photo</span>
+    </button>
+    <button class="tbtn" id="btn-add-text" title="Add text block">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 6v2m16-2v2M12 6v13m-3 0h6"/></svg><span>Add text</span>
+    </button>
+    <button class="tbtn" id="btn-templates" title="Templates">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Templates</span>
+    </button>
+    <span class="tsep" aria-hidden="true"></span>
+    <button class="tbtn" id="btn-preview" title="Preview composition">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg><span>Preview</span>
+    </button>
+    <button class="tbtn accent" id="btn-export" title="Export">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12L8 7m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Export</span>
+    </button>
+    <span class="tsep" aria-hidden="true"></span>
+    <button class="tbtn icon-only" id="btn-workshop" title="Workshop mode" aria-label="Workshop mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>
+    </button>
+    <button class="tbtn icon-only" id="btn-settings" title="Settings and themes" aria-label="Settings and themes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button class="tbtn icon-only" id="btn-help" title="Help" aria-label="Help">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 0 1 5.5.7c0 1.8-2.7 2.3-2.7 3.8M12 17h.01"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="offline-banner glass" id="offline-banner" hidden role="status">
+  You are offline — everything keeps working, and your work stays on this device.
+</div>
+<div class="offline-banner glass update-banner" id="update-banner" hidden role="status">
+  A new version of PhotoNotes is ready. <button class="link-btn" id="btn-refresh-app">Refresh to update</button>
+</div>
+
+<!-- ======================= APP BODY ======================= -->
+<div class="app-body">
+
+  <!-- Left sidebar -->
+  <nav class="sidebar glass" id="sidebar" aria-label="Workspace sections">
+    <div class="sidebar-tabs" role="tablist" aria-label="Sidebar sections">
+      <button role="tab" class="side-tab active" data-panel="pages" aria-selected="true">Photos</button>
+      <button role="tab" class="side-tab" data-panel="notes" aria-selected="false">Notes</button>
+      <button role="tab" class="side-tab" data-panel="templates" aria-selected="false">Templates</button>
+      <button role="tab" class="side-tab" data-panel="layouts" aria-selected="false">Layouts</button>
+      <button role="tab" class="side-tab" data-panel="projects" aria-selected="false">Projects</button>
+    </div>
+
+    <div class="side-panel active" id="panel-pages" role="tabpanel" aria-label="Photos">
+      <div class="side-panel-head">
+        <h2>Pages</h2>
+        <button class="mini-btn" id="btn-add-page" title="Add a new page">+ Page</button>
+      </div>
+      <ol class="page-list" id="page-list" aria-label="Project pages"></ol>
+      <p class="side-hint">Each page holds one photograph and its writing. Drag pages to reorder.</p>
+    </div>
+
+    <div class="side-panel" id="panel-notes" role="tabpanel" aria-label="Notes">
+      <div class="side-panel-head">
+        <h2>Text blocks</h2>
+        <button class="mini-btn" id="btn-add-block-side" title="Add text block">+ Block</button>
+      </div>
+      <ul class="block-list" id="block-list"></ul>
+      <p class="side-hint">Blocks can be reordered, hidden, duplicated, copied, or deleted.</p>
+    </div>
+
+    <div class="side-panel" id="panel-templates" role="tabpanel" aria-label="Templates">
+      <div class="side-panel-head"><h2>Templates</h2></div>
+      <div class="template-grid" id="template-list"></div>
+      <label class="check-row side-hint-row">
+        <input type="checkbox" id="template-apply-all"> Apply to every page
+      </label>
+    </div>
+
+    <div class="side-panel" id="panel-layouts" role="tabpanel" aria-label="Layouts">
+      <div class="side-panel-head"><h2>Layouts</h2></div>
+      <div class="layout-grid" id="layout-list"></div>
+    </div>
+
+    <div class="side-panel" id="panel-projects" role="tabpanel" aria-label="Projects">
+      <div class="side-panel-head">
+        <h2>Projects</h2>
+        <button class="mini-btn" id="btn-new-project-side">+ New</button>
+      </div>
+      <ul class="project-list" id="project-list"></ul>
+      <div class="side-actions">
+        <button class="mini-btn" id="btn-import-backup">Import backup…</button>
+        <button class="mini-btn" id="btn-load-demo">Load demo project</button>
+      </div>
+      <p class="side-hint">Projects are stored privately on this device. Export a backup to keep a copy.</p>
+    </div>
+  </nav>
+
+  <!-- Centre workspace -->
+  <main class="workspace" id="workspace">
+    <div class="stage" id="stage" tabindex="-1" aria-label="Composition workspace">
+      <div class="page-shell" id="page-shell">
+        <div class="page" id="page-canvas">
+          <!-- image frame + text area rendered by JS -->
+        </div>
+      </div>
+
+      <div class="stage-zoom glass" role="group" aria-label="Workspace zoom">
+        <button class="mini-btn icon" id="stage-zoom-out" aria-label="Zoom workspace out">−</button>
+        <span id="stage-zoom-label" aria-live="polite">Fit</span>
+        <button class="mini-btn icon" id="stage-zoom-in" aria-label="Zoom workspace in">+</button>
+      </div>
+
+      <div class="drop-hint glass" id="drop-hint" hidden aria-hidden="true">
+        <p>Drop your photograph here</p>
+      </div>
+    </div>
+
+    <!-- Filmstrip -->
+    <div class="filmstrip glass" id="filmstrip" aria-label="Page filmstrip"></div>
+
+    <!-- Mobile tab bar -->
+    <nav class="mobile-tabs glass" aria-label="Mobile sections">
+      <button class="m-tab active" data-mtab="photo">Photo</button>
+      <button class="m-tab" data-mtab="write">Write</button>
+      <button class="m-tab" data-mtab="design">Design</button>
+      <button class="m-tab" data-mtab="preview">Preview</button>
+      <button class="m-tab" data-mtab="export">Export</button>
+    </nav>
+  </main>
+
+  <!-- Right properties panel -->
+  <aside class="props glass" id="props" aria-label="Properties">
+    <div class="props-scroll">
+
+      <!-- Writing section -->
+      <section class="prop-section" id="sec-writing">
+        <h3>Writing</h3>
+        <div class="prop-row">
+          <label for="block-type">Note type</label>
+          <select id="block-type"></select>
+        </div>
+        <div class="prop-row" id="custom-type-row" hidden>
+          <label for="custom-type">Custom label</label>
+          <input type="text" id="custom-type" maxlength="40" placeholder="e.g. Overheard">
+        </div>
+        <div class="prop-row" id="speaker-row" hidden>
+          <label for="speaker-mode">Speaker</label>
+          <select id="speaker-mode">
+            <option value="">No attribution</option>
+            <option value="full">Full name</option>
+            <option value="first">First name only</option>
+            <option value="initials">Initials</option>
+            <option value="role">Role</option>
+            <option value="anon">Anonymous</option>
+            <option value="custom">Custom label</option>
+          </select>
+          <input type="text" id="speaker-name" placeholder="Who said this?" maxlength="60">
+          <p class="ethics-note" id="ethics-note"></p>
+        </div>
+
+        <div class="prompt-box glass-inset" id="prompt-box">
+          <p class="prompt-text" id="prompt-text"></p>
+          <div class="prompt-actions">
+            <button class="mini-btn" id="btn-another-prompt">Give me another prompt</button>
+            <button class="mini-btn ghost" id="btn-hide-prompt" aria-label="Hide prompt">Hide</button>
+          </div>
+        </div>
+
+        <p class="encourage" id="encourage-line" aria-live="polite"></p>
+
+        <div class="write-stats" id="write-stats">
+          <span id="stat-words">0 words</span>
+          <span id="stat-chars">0 characters</span>
+          <span id="stat-paras">0 paragraphs</span>
+        </div>
+        <div class="milestones" id="milestones" aria-label="Writing milestones"></div>
+
+        <div class="prop-actions">
+          <button class="mini-btn" id="btn-copy-block">Copy this block</button>
+          <button class="mini-btn" id="btn-copy-all">Copy all text</button>
+          <button class="mini-btn" id="btn-focus-write">Focus writing</button>
+        </div>
+        <div class="prop-actions">
+          <button class="mini-btn" id="btn-find-replace">Find &amp; replace…</button>
+        </div>
+      </section>
+
+      <!-- Typography -->
+      <section class="prop-section" id="sec-type">
+        <h3>Typography</h3>
+        <div class="prop-row">
+          <label for="font-pair">Font pairing</label>
+          <select id="font-pair"></select>
+        </div>
+        <div class="prop-grid-2">
+          <div class="prop-row">
+            <label for="font-size">Size <output id="font-size-out">17</output>px</label>
+            <input type="range" id="font-size" min="11" max="64" value="17">
+          </div>
+          <div class="prop-row">
+            <label for="line-height">Line spacing <output id="line-height-out">1.6</output></label>
+            <input type="range" id="line-height" min="1" max="2.6" step="0.05" value="1.6">
+          </div>
+          <div class="prop-row">
+            <label for="para-spacing">Paragraph gap <output id="para-spacing-out">0.8</output>em</label>
+            <input type="range" id="para-spacing" min="0" max="2.5" step="0.1" value="0.8">
+          </div>
+          <div class="prop-row">
+            <label for="text-width">Column width <output id="text-width-out">100</output>%</label>
+            <input type="range" id="text-width" min="40" max="100" value="100">
+          </div>
+        </div>
+        <div class="btn-strip" role="group" aria-label="Text style">
+          <button class="mini-btn icon toggle" id="fmt-bold" aria-pressed="false" title="Bold"><b>B</b></button>
+          <button class="mini-btn icon toggle" id="fmt-italic" aria-pressed="false" title="Italic"><i>I</i></button>
+          <button class="mini-btn icon toggle" id="fmt-underline" aria-pressed="false" title="Underline"><u>U</u></button>
+          <button class="mini-btn icon toggle" id="fmt-quote" aria-pressed="false" title="Quote style">❝</button>
+          <button class="mini-btn icon toggle" id="fmt-dropcap" aria-pressed="false" title="Drop cap">A</button>
+        </div>
+        <div class="btn-strip" role="group" aria-label="Text alignment">
+          <button class="mini-btn icon toggle" data-align="left" aria-pressed="true" title="Align left">⟸</button>
+          <button class="mini-btn icon toggle" data-align="center" aria-pressed="false" title="Align centre">☰</button>
+          <button class="mini-btn icon toggle" data-align="right" aria-pressed="false" title="Align right">⟹</button>
+        </div>
+        <div class="prop-grid-2">
+          <div class="prop-row">
+            <label for="text-color">Text colour</label>
+            <input type="color" id="text-color" value="#1d1e2c">
+          </div>
+          <div class="prop-row">
+            <label for="text-bg">Text background</label>
+            <div class="color-with-clear">
+              <input type="color" id="text-bg" value="#ffffff">
+              <button class="mini-btn ghost" id="text-bg-clear" title="No background">None</button>
+            </div>
+          </div>
+          <div class="prop-row">
+            <label for="text-opacity">Text opacity <output id="text-opacity-out">100</output>%</label>
+            <input type="range" id="text-opacity" min="20" max="100" value="100">
+          </div>
+          <div class="prop-row">
+            <label for="text-rotation">Rotation <output id="text-rotation-out">0</output>°</label>
+            <input type="range" id="text-rotation" min="-45" max="45" value="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Image -->
+      <section class="prop-section" id="sec-image">
+        <h3>Image</h3>
+        <div class="prop-actions">
+          <button class="mini-btn" id="btn-replace-image">Replace</button>
+          <button class="mini-btn danger" id="btn-remove-image">Remove</button>
+        </div>
+        <div class="prop-row">
+          <label for="img-zoom">Zoom <output id="img-zoom-out">100</output>%</label>
+          <input type="range" id="img-zoom" min="20" max="400" value="100">
+        </div>
+        <div class="prop-row">
+          <label for="img-rotate">Rotate <output id="img-rotate-out">0</output>°</label>
+          <input type="range" id="img-rotate" min="-180" max="180" value="0">
+        </div>
+        <div class="btn-strip" role="group" aria-label="Image fitting">
+          <button class="mini-btn" id="img-fit">Fit</button>
+          <button class="mini-btn" id="img-fill">Fill</button>
+          <button class="mini-btn" id="img-center">Centre</button>
+          <button class="mini-btn" id="img-flip-h" title="Flip horizontally">⇋</button>
+          <button class="mini-btn" id="img-flip-v" title="Flip vertically">⇵</button>
+          <button class="mini-btn" id="img-reset">Reset</button>
+        </div>
+        <p class="side-hint">Drag the photo inside its frame to reposition. Scroll or pinch over it to zoom. The crop never changes your original file.</p>
+        <details class="img-info" id="img-info-details">
+          <summary>Image information</summary>
+          <dl class="img-info-list" id="img-info"></dl>
+        </details>
+      </section>
+
+      <!-- Page design -->
+      <section class="prop-section" id="sec-page">
+        <h3>Page</h3>
+        <div class="prop-row">
+          <label for="page-format">Page format</label>
+          <select id="page-format"></select>
+        </div>
+        <div class="prop-row">
+          <label for="page-bg">Background colour</label>
+          <input type="color" id="page-bg" value="#f6f1e7">
+        </div>
+        <div class="prop-row">
+          <label for="page-padding">Margins <output id="page-padding-out">4</output>%</label>
+          <input type="range" id="page-padding" min="0" max="12" step="0.5" value="4">
+        </div>
+        <label class="check-row"><input type="checkbox" id="swap-layout"> Swap image and text sides</label>
+      </section>
+
+      <!-- Layers -->
+      <section class="prop-section" id="sec-layers">
+        <h3>Selected block</h3>
+        <div class="btn-strip" role="group" aria-label="Layer order and state">
+          <button class="mini-btn" id="layer-forward" title="Bring forward">⬆ Front</button>
+          <button class="mini-btn" id="layer-backward" title="Send backward">⬇ Back</button>
+          <button class="mini-btn toggle" id="layer-lock" aria-pressed="false">Lock</button>
+          <button class="mini-btn toggle" id="layer-hide" aria-pressed="false">Hide</button>
+        </div>
+        <div class="btn-strip" role="group" aria-label="Block actions">
+          <button class="mini-btn" id="block-duplicate">Duplicate</button>
+          <button class="mini-btn danger" id="block-delete">Delete</button>
+        </div>
+        <div class="btn-strip" role="group" aria-label="Align block (overlay layouts)">
+          <button class="mini-btn icon" data-blockalign="left" title="Align left">⇤</button>
+          <button class="mini-btn icon" data-blockalign="hcenter" title="Align centre">↔</button>
+          <button class="mini-btn icon" data-blockalign="right" title="Align right">⇥</button>
+          <button class="mini-btn icon" data-blockalign="top" title="Align top">⤒</button>
+          <button class="mini-btn icon" data-blockalign="vcenter" title="Align middle">↕</button>
+          <button class="mini-btn icon" data-blockalign="bottom" title="Align bottom">⤓</button>
+        </div>
+      </section>
+
+    </div>
+  </aside>
+</div>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="app-footer glass" role="contentinfo">
+  <span id="footer-datetime">—</span>
+  <span class="footer-sep">·</span>
+  <span>Made with love ❤️ by <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a></span>
+  <span class="footer-spacer"></span>
+  <button class="link-btn" id="btn-support">Support PhotoNotes</button>
+  <button class="link-btn" id="btn-feedback">Feedback</button>
+  <button class="link-btn" id="btn-privacy">Privacy</button>
+</footer>
+
+<!-- ======================= MODALS ======================= -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal">
+    <div class="modal-head">
+      <h2 id="modal-title">—</h2>
+      <button class="mini-btn icon ghost" id="modal-close" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+<input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/tiff,.jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff" multiple hidden>
+<input type="file" id="backup-input" accept=".json,.photonotes,application/json" hidden>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
