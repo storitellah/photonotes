@@ -104,7 +104,7 @@ export async function buildDemoProject() {
   const mkImage = (i) => ({
     blobId: blobs[i].blobId, name: blobs[i].name, size: blobs[i].size,
     width: blobs[i].w, height: blobs[i].h, type: 'image/png', exif: {},
-    transform: { mode: 'fill', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false },
+    transform: { mode: 'fit', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false },
   });
 
   // Page 1 — reflection + observation, image left

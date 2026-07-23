@@ -3,7 +3,7 @@
 
 import { state, currentPage, commit, snapshot } from './state.js';
 import { templateById, fontPairById, pageFormatById } from '../templates/templates.js';
-import { computeLayout, computeImagePlacement, DESIGN_WIDTH } from './layout.js';
+import { computeLayout, computeImagePlacement, frameForImage, DESIGN_WIDTH } from './layout.js';
 import { noteType } from '../templates/templates.js';
 import { noteTypeLabel, speakerLine } from './export.js';
 import { db } from '../storage/db.js';
@@ -105,7 +105,14 @@ export async function renderPage() {
       });
       el.appendChild(frame);
     } else {
-      positionRect(frame, lay.image, w, h);
+      // Photographs keep their original aspect ratio: unless the user has
+      // explicitly chosen Fill, the frame adapts to the photo's own shape.
+      const t = page.image.transform || {};
+      let frameRect = lay.image;
+      if (!lay.overlay && t.mode !== 'fill') {
+        frameRect = frameForImage(lay.image, page.image.width / page.image.height, w / h);
+      }
+      positionRect(frame, frameRect, w, h);
       if (lay.polaroid) frame.style.boxShadow = 'inset 0 0 0 10px #fff';
       const img = document.createElement('img');
       img.alt = page.image.name || 'Imported photograph';
@@ -329,7 +336,7 @@ function startBlockDrag(e, el, block, pageW, pageH) {
 // ---------------- image gestures ----------------
 
 function wireImageGestures(frame, img, page, applyTransform) {
-  const t = () => page.image.transform || (page.image.transform = { mode: 'fill', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false });
+  const t = () => page.image.transform || (page.image.transform = { mode: 'fit', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false });
   const pointers = new Map();
   let dragStart = null;
   let pinchStart = null;

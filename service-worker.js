@@ -2,7 +2,7 @@
 // Caches the whole application so it works with no internet connection.
 // It never sends user data anywhere: there are no remote endpoints at all.
 
-const CACHE = 'photonotes-v1.0.0';
+const CACHE = 'photonotes-v1.1.0';
 
 const ASSETS = [
   './',

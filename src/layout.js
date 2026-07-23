@@ -94,4 +94,24 @@ export function computeImagePlacement(iw, ih, fw, fh, t) {
   };
 }
 
+/**
+ * Shrink a layout slot so the image frame matches the photograph's own
+ * aspect ratio exactly (centred in the slot). Used whenever the image is
+ * not in 'fill' mode, so photographs always keep their original aspect
+ * ratio with no cropping and no empty letterbox background.
+ *
+ * @param {Rect} rect       layout slot in page fractions
+ * @param {number} imgAspect  image width / height
+ * @param {number} pageAspect page width / height
+ */
+export function frameForImage(rect, imgAspect, pageAspect) {
+  const slotAspect = (rect.w / rect.h) * pageAspect;
+  if (imgAspect > slotAspect) {
+    const h = rect.h * (slotAspect / imgAspect);
+    return { x: rect.x, y: rect.y + (rect.h - h) / 2, w: rect.w, h };
+  }
+  const w = rect.w * (imgAspect / slotAspect);
+  return { x: rect.x + (rect.w - w) / 2, y: rect.y, w, h: rect.h };
+}
+
 export const DESIGN_WIDTH = 1000; // font sizes are stored in units of page-width/1000

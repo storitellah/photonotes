@@ -71,6 +71,11 @@ and margins, and lets you swap the image and text sides.
 
 ## Positioning the photograph
 
+Photographs always **keep their original aspect ratio**. By default the
+frame adapts to the photo's own shape, so the whole image is visible and
+nothing is cropped. Pressing **Fill** makes the photo cover the layout
+slot instead (a crop you can undo anytime with **Fit** or **Reset**).
+
 The image frame is a **non-destructive clipping mask**: the photograph can
 extend beyond the frame during editing, only the visible area exports, and
 your original file is never modified or distorted.

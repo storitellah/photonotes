@@ -617,7 +617,7 @@ function wireProps() {
   $('img-center').addEventListener('click', () => setTransform((t) => { t.x = 0; t.y = 0; }));
   $('img-flip-h').addEventListener('click', () => setTransform((t) => (t.flipH = !t.flipH)));
   $('img-flip-v').addEventListener('click', () => setTransform((t) => (t.flipV = !t.flipV)));
-  $('img-reset').addEventListener('click', () => setTransform((t) => Object.assign(t, { mode: 'fill', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false })));
+  $('img-reset').addEventListener('click', () => setTransform((t) => Object.assign(t, { mode: 'fit', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false })));
 
   // page controls
   const fmtSel = $('page-format');
@@ -682,7 +682,7 @@ function setBlockStyle(key, value) {
 function setTransform(fn) {
   const page = currentPage();
   if (!page || !page.image) return;
-  if (!page.image.transform) page.image.transform = { mode: 'fill', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false };
+  if (!page.image.transform) page.image.transform = { mode: 'fit', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false };
   fn(page.image.transform);
   commit('all');
 }
@@ -970,7 +970,7 @@ async function ingestImage(file) {
     height: decoded.height,
     type,
     exif,
-    transform: { mode: 'fill', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false },
+    transform: { mode: 'fit', zoom: 1, x: 0, y: 0, rotation: 0, flipH: false, flipV: false },
   };
 }
 

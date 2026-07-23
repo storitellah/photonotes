@@ -2,6 +2,24 @@
 
 All notable changes to PhotoNotes by Storitellah.
 
+## [1.1.0] — 2026-07-23
+
+### Changed
+- **Photographs now keep their original aspect ratio by default.** The
+  image frame adapts itself to the photo's own shape inside every layout,
+  so nothing is cropped on import. Choosing **Fill** still crops the photo
+  to the layout slot as an explicit, reversible choice, and **Reset**
+  returns to the uncropped view. The editor and all exports (JPG, PNG,
+  PDF, preview) behave identically.
+- **New app icon and favicon**, unique to PhotoNotes: a tilted polaroid
+  photograph with a sunset scene and a handwritten note line — photograph
+  plus written note. Applied to the favicon, PWA icons, maskable icon and
+  Apple touch icon. The dependency-free generator is versioned at
+  `icons/generate-icons.js`.
+- Richer page metadata (description + Open Graph tags) so the hosted app
+  (e.g. GitHub Pages) presents itself properly in searches and link
+  previews.
+
 ## [1.0.0] — 2026-07-23
 
 First release. 🎉

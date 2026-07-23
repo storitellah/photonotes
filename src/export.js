@@ -4,7 +4,7 @@
 
 import { db, blobToDataURL } from '../storage/db.js';
 import { noteType, templateById, fontPairById, pageFormatById } from '../templates/templates.js';
-import { computeLayout, computeImagePlacement, DESIGN_WIDTH } from './layout.js';
+import { computeLayout, computeImagePlacement, frameForImage, DESIGN_WIDTH } from './layout.js';
 import { buildPdf, canvasToPdfPage } from './pdf.js';
 
 // ---------------- filename helpers ----------------
@@ -308,8 +308,17 @@ export async function renderPageToCanvas(project, page, opts = {}) {
 
   // ---- image ----
   if (img && lay.image) {
-    const fx = lay.image.x * W, fy = lay.image.y * H;
-    const fw = lay.image.w * W, fh = lay.image.h * H;
+    // Match the editor: outside Fill mode the frame adapts to the
+    // photograph's own aspect ratio, so nothing is cropped.
+    const t0 = page.image.transform || {};
+    const iw0 = img.width || img.naturalWidth;
+    const ih0 = img.height || img.naturalHeight;
+    let frameRect = lay.image;
+    if (!lay.overlay && t0.mode !== 'fill') {
+      frameRect = frameForImage(lay.image, iw0 / ih0, W / H);
+    }
+    const fx = frameRect.x * W, fy = frameRect.y * H;
+    const fw = frameRect.w * W, fh = frameRect.h * H;
     ctx.save();
     ctx.beginPath();
     ctx.rect(fx, fy, fw, fh);

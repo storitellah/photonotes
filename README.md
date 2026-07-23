@@ -39,8 +39,10 @@ with the image into a polished visual composition.
 - 🎨 **26 design templates** and **12 layouts** — from Reflection Journal to
   Magazine, Exhibition, Polaroid Journal and Full-Bleed Reflection.
   Switching templates never touches your writing.
-- 🔍 **Non-destructive photo positioning** — drag, zoom, rotate, flip,
-  fit/fill inside a clipping frame. Your original file is never altered.
+- 🔍 **Non-destructive photo positioning** — photographs keep their
+  original aspect ratio by default (the frame adapts to the photo, no
+  cropping); drag, zoom, rotate, flip, and opt-in fit/fill inside a
+  clipping frame. Your original file is never altered.
 - 📤 **Rich export** — TXT / Markdown / CSV / JSON text export, per block,
   per page or per project; high-resolution JPG/PNG; single- and multi-page
   PDF; full project backup as one file; ZIP packages.
